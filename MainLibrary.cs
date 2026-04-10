@@ -13,14 +13,13 @@ namespace ShellLibrary.Cmd
         {
             public string? ShellName { get; set; }
             public string? ShellVerion { get; set; }
-            public enum ShellTemplate { Empty, Min, UnixThompsonShell }
-            public ShellTemplate? ShellT { get; set; } = ShellTemplate.Empty;
             public string? ShellDescription { get; set; }
             public bool? ShellTypwriterstyle { get; set; }
             public char ShellDelimiter { get; set; } = '|';
             public bool ShellWelcomeTemplate { get; set; } = true;
             public bool ShellCursorVisible {  get; set; } = true;
             public bool ShellTitle { get; set; }= true;
+            public bool ShellRunBinary { get; set; } = true;
         }
         public class BuildShell
         {
@@ -58,16 +57,7 @@ Welcome back ,{Environment.UserName}";
                     Console.Title = ShellSetting.ShellName;
                 }
                 Console.CursorVisible = ShellSetting.ShellCursorVisible;
-                switch (ShellSetting.ShellT)
-                {
-                    case ShellSetting.ShellTemplate.Empty:
-                        MainLoop.Loop();
-                        break;
-                    case ShellSetting.ShellTemplate.Min:
-                        break;
-                    case ShellSetting.ShellTemplate.UnixThompsonShell:
-                        break;
-                }
+                MainLoop.Loop();
             }
         }
     }

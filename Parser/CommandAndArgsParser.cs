@@ -131,7 +131,7 @@ namespace ShellLibrary.Cmd.Parser
                         string[] command_Split = command.Split(' ');
                         string command_Name = command_Split[0];
                         bool CheckIsFile = File.Exists(command_Name);
-                        if (CheckIsFile)
+                        if (CheckIsFile && MainLibrary.BuildShell.ShellSetting.ShellRunBinary)
                         {
                             MainLibrary.BuildShell.DockerStartInfo.FileName = command_Name;
                             MainLibrary.BuildShell.DockerStartInfo.Arguments = commandinnfo.rawArgs;
@@ -146,16 +146,16 @@ namespace ShellLibrary.Cmd.Parser
                         }
                         else throw new FileNotFoundException();
                     }
-                    catch
+                    catch (FileNotFoundException)
                     {
                         string[] command_Split = command.Split(' ');
                         string command_Name = command_Split[0];
                         if (MainLibrary.BuildShell.CommandRepository.Commands.ContainsKey(command_Name))
                         {
                             var commandInfo = MainLibrary.BuildShell.CommandRepository.Commands[command_Name];
-                            if(commandInfo.CommandAction != null)
+                            if (commandInfo.CommandAction != null)
                             {
-                                switch(commandinnfo.IsPipeNext, commandinnfo.TheLastCommandIsPipe)
+                                switch (commandinnfo.IsPipeNext, commandinnfo.TheLastCommandIsPipe)
                                 {
                                     case (true, true)://last command
                                         await commandInfo.CommandAction(PipeToCommand, commandinnfo.Args ?? Array.Empty<string>());
@@ -175,6 +175,18 @@ namespace ShellLibrary.Cmd.Parser
                                         break;
                                 }
                             }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        string ErrorMessage = ex.Message;
+                        if(MainLibrary.BuildShell.MessageReops.Messages.TryGetValue(ErrorMessage,out string message))
+                        {
+                            Console.WriteLine(message);
+                        }
+                        else
+                        {
+                            return false;
                         }
                     }
                     return true;
