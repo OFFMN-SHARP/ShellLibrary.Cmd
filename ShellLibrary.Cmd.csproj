@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <Nullable>enable</Nullable>
+	  <OutputType>Library</OutputType>
+	  <PackageId>ShellLibrary.Cmd</PackageId>
+	  <Version>0.1.0-pre</Version>
+	  <Author>OFFMN-SHARP</Author>
+	  <Description>一个用于 .NET 的声明式交互式 Shell 框架。通过简单的配置和命令注册，快速为应用程序嵌入功能完整的命令行界面。</Description>
+	  <PackageLicenseExpression>MIT</PackageLicenseExpression>
+	  <PackageProjectUrl>https://github.com/OFFMN-SHARP/ShellLibrary.Cmd.git</PackageProjectUrl>
+	  <PackageTags>shell;cli;interactive;command-line;framework</PackageTags>
+	  <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+
+  </PropertyGroup>
+
+</Project>
