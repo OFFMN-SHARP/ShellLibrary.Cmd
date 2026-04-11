@@ -12,6 +12,7 @@
 	  <PackageProjectUrl>https://github.com/OFFMN-SHARP/ShellLibrary.Cmd.git</PackageProjectUrl>
 	  <PackageTags>shell;cli;interactive;command-line;framework</PackageTags>
 	  <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+	  <PackageReadmeFile>README.md</PackageReadmeFile>
 	  <RepositoryUrl>https://github.com/OFFMN-SHARP/ShellLibrary.Cmd.git</RepositoryUrl>
 
   </PropertyGroup>
